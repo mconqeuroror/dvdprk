@@ -1,5 +1,5 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { isAdminSession } from "@/lib/admin-session";
 import { hasDatabaseUrl, prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -13,8 +13,7 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
-  const jar = await cookies();
-  if (jar.get("dp_admin")?.value !== "1") {
+  if (!(await isAdminSession())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
