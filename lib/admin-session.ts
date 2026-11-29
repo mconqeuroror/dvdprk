@@ -1,18 +1,22 @@
 import { cookies } from "next/headers";
-
-const COOKIE = "dp_admin";
+import {
+  ADMIN_COOKIE,
+  ADMIN_SESSION_SECONDS,
+  createAdminToken,
+  verifyAdminToken,
+} from "@/lib/admin-token";
 
 export async function isAdminSession(): Promise<boolean> {
   const jar = await cookies();
-  return jar.get(COOKIE)?.value === "1";
+  return verifyAdminToken(jar.get(ADMIN_COOKIE)?.value);
 }
 
 export async function setAdminSession(): Promise<void> {
   const jar = await cookies();
-  jar.set(COOKIE, "1", {
+  jar.set(ADMIN_COOKIE, await createAdminToken(), {
     httpOnly: true,
     path: "/",
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge: ADMIN_SESSION_SECONDS,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
   });
@@ -20,5 +24,5 @@ export async function setAdminSession(): Promise<void> {
 
 export async function clearAdminSession(): Promise<void> {
   const jar = await cookies();
-  jar.delete(COOKIE);
+  jar.delete(ADMIN_COOKIE);
 }

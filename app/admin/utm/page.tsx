@@ -1,5 +1,5 @@
 import type { UtmTrackedLink } from "@prisma/client";
-import { cookies } from "next/headers";
+import { isAdminSession } from "@/lib/admin-session";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CopyButton } from "@/components/admin/CopyButton";
@@ -24,8 +24,7 @@ export default async function AdminUtmPage({
     db?: string;
   }>;
 }) {
-  const jar = await cookies();
-  if (jar.get("dp_admin")?.value !== "1") {
+  if (!(await isAdminSession())) {
     redirect("/admin");
   }
 
@@ -74,6 +73,12 @@ export default async function AdminUtmPage({
             className="text-sm text-[var(--dp-muted)] hover:text-white"
           >
             Funnel
+          </Link>
+          <Link
+            href="/admin/email"
+            className="text-sm text-[var(--dp-muted)] hover:text-white"
+          >
+            Email
           </Link>
           <form action={logoutAction}>
             <button

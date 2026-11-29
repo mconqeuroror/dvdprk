@@ -10,12 +10,14 @@
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "docs:email": "tsx scripts/gen-email-docs.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@prisma/client": "^5.22.0",
     "@vercel/blob": "^2.3.1",
     "bcryptjs": "^3.0.3",

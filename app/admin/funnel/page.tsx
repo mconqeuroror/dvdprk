@@ -1,5 +1,5 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
+import { isAdminSession } from "@/lib/admin-session";
 import { redirect } from "next/navigation";
 import { FunnelPagesEditor } from "@/components/admin/FunnelPagesEditor";
 import { hasDatabaseUrl } from "@/lib/prisma";
@@ -11,8 +11,7 @@ export default async function AdminFunnelPage({
 }: {
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
-  const jar = await cookies();
-  if (jar.get("dp_admin")?.value !== "1") {
+  if (!(await isAdminSession())) {
     redirect("/admin");
   }
   const config = await getSiteConfig();

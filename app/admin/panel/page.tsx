@@ -1,5 +1,5 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
+import { isAdminSession } from "@/lib/admin-session";
 import { redirect } from "next/navigation";
 import { DirectMediaField } from "@/components/admin/DirectMediaField";
 import { FreeCourseModulesEditor } from "@/components/admin/FreeCourseModulesEditor";
@@ -12,8 +12,7 @@ export default async function AdminPanelPage({
 }: {
   searchParams: Promise<{ saved?: string }>;
 }) {
-  const jar = await cookies();
-  if (jar.get("dp_admin")?.value !== "1") {
+  if (!(await isAdminSession())) {
     redirect("/admin");
   }
   const config = await getSiteConfig();
@@ -40,6 +39,12 @@ export default async function AdminPanelPage({
             className="text-sm text-[var(--dp-accent)] hover:underline"
           >
             UTM links
+          </Link>
+          <Link
+            href="/admin/email"
+            className="text-sm text-[var(--dp-accent)] hover:underline"
+          >
+            Email
           </Link>
           <Link
             href="/"

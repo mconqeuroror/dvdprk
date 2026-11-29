@@ -1,12 +1,11 @@
 import { put } from "@vercel/blob";
-import { cookies } from "next/headers";
+import { isAdminSession } from "@/lib/admin-session";
 import { NextResponse } from "next/server";
 
 const MAX_BYTES = 95 * 1024 * 1024; // ~95MB; tune for your blob provider
 
 async function isAdmin(): Promise<boolean> {
-  const jar = await cookies();
-  return jar.get("dp_admin")?.value === "1";
+  return isAdminSession();
 }
 
 /**

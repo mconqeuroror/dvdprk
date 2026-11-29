@@ -1,5 +1,5 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
+import { isAdminSession } from "@/lib/admin-session";
 import { redirect } from "next/navigation";
 import { loginAction } from "./actions";
 
@@ -8,8 +8,7 @@ export default async function AdminLoginPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const jar = await cookies();
-  if (jar.get("dp_admin")?.value === "1") {
+  if (await isAdminSession()) {
     redirect("/admin/panel");
   }
 
